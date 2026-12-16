@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#070707" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>A2B HopRide — Instant & Scheduled Rides</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>HopRide</h1>
+      <p>Instant or Scheduled • NW Ohio</p>
+    </header>
+
+    <nav>
+      <button data-screen="home" class="active">Home</button>
+      <button data-screen="book">Book</button>
+      <button data-screen="rides">My Rides</button>
+    </nav>
+
+    <!-- Home / Hop On -->
+    <div id="home" class="screen active">
+      <div class="card">
+        <h2 style="margin-bottom:0.5rem;color:var(--gold)">Hop On</h2>
+        <p style="color:var(--muted);margin-bottom:1rem;font-size:0.9rem">Enter your name and mobile to start placing rides.</p>
+        <form id="hop-form">
+          <input id="name" placeholder="Your name" required />
+          <input id="phone" type="tel" placeholder="Mobile number" required />
+          <button type="submit" class="primary">Hop On</button>
+        </form>
+        <div id="profile-info" class="hidden">
+          <p>Welcome back, <strong id="profile-name"></strong></p>
+          <p style="color:var(--muted);font-size:0.85rem" id="profile-phone"></p>
+          <button class="primary" style="margin-top:1rem" onclick="showScreen('book')">Place a Ride</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--gold)">Instant Rides</h3>
+        <p style="font-size:0.9rem;color:var(--muted)">Get matched with a nearby driver in minutes.</p>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--gold)">Scheduled Rides</h3>
+        <p style="font-size:0.9rem;color:var(--muted)">Book ahead for airports, events, or reliable pickups.</p>
+      </div>
+    </div>
+
+    <!-- Book -->
+    <div id="book" class="screen">
+      <div class="toggle">
+        <button class="active" data-type="instant">Instant</button>
+        <button data-type="scheduled">Schedule</button>
+      </div>
+
+      <div id="map"></div>
+
+      <form id="ride-form">
+        <input id="pickup" list="places" placeholder="Pickup location" required />
+        <button type="button" id="use-location" class="primary" style="margin-bottom:0.75rem;background:#222;color:var(--gold)">Use Current Location</button>
+        <input id="dropoff" list="places" placeholder="Dropoff location" required />
+        <datalist id="places"></datalist>
+
+        <div id="scheduled-fields" class="hidden">
+          <input id="date" type="date" required />
+          <input id="time" type="time" required />
+        </div>
+
+        <div class="estimate" id="estimate">$--.--</div>
+        <button type="submit" class="primary">Confirm Ride</button>
+      </form>
+    </div>
+
+    <!-- Rides -->
+    <div id="rides" class="screen">
+      <h2 style="margin-bottom:1rem;color:var(--gold)">My Rides</h2>
+      <div id="rides-list"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

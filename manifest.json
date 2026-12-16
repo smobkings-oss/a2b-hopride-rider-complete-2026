@@ -1,0 +1,17 @@
+{
+  "name": "A2B HopRide",
+  "short_name": "HopRide",
+  "description": "Instant & scheduled rides across NW Ohio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070707",
+  "theme_color": "#070707",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
